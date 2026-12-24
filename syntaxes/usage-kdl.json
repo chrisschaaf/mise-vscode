@@ -1,8 +1,95 @@
 {
 	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-	"comment": "Extracted from https://github.com/kdl-org/vscode-kdl/blob/main/syntaxes/kdl.tmLanguage.json",
+	"comment": "Extracted from https://github.com/kdl-org/vscode-kdl/blob/main/syntaxes/kdl.tmLanguage.json, with semantic highlighting rules for usage.jdx.dev specs prepended.",
 	"name": "usage-kdl",
 	"patterns": [
+		{
+			"include": "#usage_doc_node_raw_multiline"
+		},
+		{
+			"include": "#usage_doc_node_raw_singleline"
+		},
+		{
+			"include": "#usage_doc_node_multiline"
+		},
+		{
+			"include": "#usage_doc_node_singleline"
+		},
+		{
+			"include": "#usage_help_property_raw_multiline"
+		},
+		{
+			"include": "#usage_help_property_raw_singleline"
+		},
+		{
+			"include": "#usage_help_property_multiline"
+		},
+		{
+			"include": "#usage_help_property_singleline"
+		},
+		{
+			"include": "#usage_header_property_raw_multiline"
+		},
+		{
+			"include": "#usage_header_property_raw_singleline"
+		},
+		{
+			"include": "#usage_header_property_multiline"
+		},
+		{
+			"include": "#usage_header_property_singleline"
+		},
+		{
+			"include": "#usage_run_property_raw_multiline"
+		},
+		{
+			"include": "#usage_run_property_raw_singleline"
+		},
+		{
+			"include": "#usage_run_property_multiline"
+		},
+		{
+			"include": "#usage_run_property_singleline"
+		},
+		{
+			"include": "#usage_negate_property"
+		},
+		{
+			"include": "#usage_env_property"
+		},
+		{
+			"include": "#usage_default_property"
+		},
+		{
+			"include": "#usage_lang_property"
+		},
+		{
+			"include": "#usage_signature_node_multiline"
+		},
+		{
+			"include": "#usage_signature_node_singleline"
+		},
+		{
+			"include": "#usage_choices_node"
+		},
+		{
+			"include": "#usage_declaration_node"
+		},
+		{
+			"include": "#usage_metadata_node"
+		},
+		{
+			"include": "#usage_example_node_raw_multiline"
+		},
+		{
+			"include": "#usage_example_node_raw_singleline"
+		},
+		{
+			"include": "#usage_example_node_multiline"
+		},
+		{
+			"include": "#usage_example_node_singleline"
+		},
 		{
 			"include": "#forbidden_ident"
 		},
@@ -74,6 +161,795 @@
 		}
 	],
 	"repository": {
+		"usage_kdl_escapes": {
+			"name": "constant.character.escape.kdl",
+			"match": "\\\\(?:[nrtbfs\\\\\"]|u\\{[a-fA-F0-9]{1,6}\\}|.)"
+		},
+		"usage_doc_node_raw_multiline": {
+			"begin": "(?:^\\s*|(?<=[;{\\s']))(long_about|about|long_help|help)\\s+(#+)(\"\"\")",
+			"beginCaptures": {
+				"1": {
+					"name": "keyword.control.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.definition.string.begin.kdl comment.block.documentation.usage.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl comment.block.documentation.usage.kdl"
+				}
+			},
+			"end": "\\3\\2",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl comment.block.documentation.usage.kdl"
+				}
+			},
+			"contentName": "comment.block.documentation.usage.kdl"
+		},
+		"usage_doc_node_raw_singleline": {
+			"begin": "(?:^\\s*|(?<=[;{\\s']))(long_about|about|long_help|help)\\s+(#+)(\")",
+			"beginCaptures": {
+				"1": {
+					"name": "keyword.control.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.definition.string.begin.kdl comment.block.documentation.usage.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl comment.block.documentation.usage.kdl"
+				}
+			},
+			"end": "\\3\\2",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl comment.block.documentation.usage.kdl"
+				}
+			},
+			"contentName": "comment.block.documentation.usage.kdl"
+		},
+		"usage_doc_node_multiline": {
+			"begin": "(?:^\\s*|(?<=[;{\\s']))(long_about|about|long_help|help)\\s+(\"\"\")",
+			"beginCaptures": {
+				"1": {
+					"name": "keyword.control.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.definition.string.begin.kdl comment.block.documentation.usage.kdl"
+				}
+			},
+			"end": "\"\"\"",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl comment.block.documentation.usage.kdl"
+				}
+			},
+			"contentName": "comment.block.documentation.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_kdl_escapes"
+				}
+			]
+		},
+		"usage_doc_node_singleline": {
+			"begin": "(?:^\\s*|(?<=[;{\\s']))(long_about|about|long_help|help)\\s+(\")",
+			"beginCaptures": {
+				"1": {
+					"name": "keyword.control.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.definition.string.begin.kdl comment.block.documentation.usage.kdl"
+				}
+			},
+			"end": "\"",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl comment.block.documentation.usage.kdl"
+				}
+			},
+			"contentName": "comment.block.documentation.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_kdl_escapes"
+				}
+			]
+		},
+		"usage_help_property_raw_multiline": {
+			"begin": "(?:^\\s*|(?<![\\w-]))((?:long_)?help)(=)(#+)(\"\"\")",
+			"beginCaptures": {
+				"1": {
+					"name": "entity.other.attribute-name.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.separator.key-value.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl comment.block.documentation.usage.kdl"
+				},
+				"4": {
+					"name": "punctuation.definition.string.begin.kdl comment.block.documentation.usage.kdl"
+				}
+			},
+			"end": "\\4\\3",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl comment.block.documentation.usage.kdl"
+				}
+			},
+			"contentName": "comment.block.documentation.usage.kdl"
+		},
+		"usage_help_property_raw_singleline": {
+			"begin": "(?:^\\s*|(?<![\\w-]))((?:long_)?help)(=)(#+)(\")",
+			"beginCaptures": {
+				"1": {
+					"name": "entity.other.attribute-name.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.separator.key-value.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl comment.block.documentation.usage.kdl"
+				},
+				"4": {
+					"name": "punctuation.definition.string.begin.kdl comment.block.documentation.usage.kdl"
+				}
+			},
+			"end": "\\4\\3",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl comment.block.documentation.usage.kdl"
+				}
+			},
+			"contentName": "comment.block.documentation.usage.kdl"
+		},
+		"usage_help_property_multiline": {
+			"begin": "(?:^\\s*|(?<![\\w-]))((?:long_)?help)(=)(\"\"\")",
+			"beginCaptures": {
+				"1": {
+					"name": "entity.other.attribute-name.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.separator.key-value.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl comment.block.documentation.usage.kdl"
+				}
+			},
+			"end": "\"\"\"",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl comment.block.documentation.usage.kdl"
+				}
+			},
+			"contentName": "comment.block.documentation.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_kdl_escapes"
+				}
+			]
+		},
+		"usage_help_property_singleline": {
+			"begin": "(?:^\\s*|(?<![\\w-]))((?:long_)?help)(=)(\")",
+			"beginCaptures": {
+				"1": {
+					"name": "entity.other.attribute-name.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.separator.key-value.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl comment.block.documentation.usage.kdl"
+				}
+			},
+			"end": "\"",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl comment.block.documentation.usage.kdl"
+				}
+			},
+			"contentName": "comment.block.documentation.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_kdl_escapes"
+				}
+			]
+		},
+		"usage_header_property_raw_multiline": {
+			"begin": "(?:^\\s*|(?<![\\w-]))(header)(=)(#+)(\"\"\")",
+			"beginCaptures": {
+				"1": {
+					"name": "entity.other.attribute-name.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.separator.key-value.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl markup.heading.usage.kdl"
+				},
+				"4": {
+					"name": "punctuation.definition.string.begin.kdl markup.heading.usage.kdl"
+				}
+			},
+			"end": "\\4\\3",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl markup.heading.usage.kdl"
+				}
+			},
+			"contentName": "markup.heading.usage.kdl"
+		},
+		"usage_header_property_raw_singleline": {
+			"begin": "(?:^\\s*|(?<![\\w-]))(header)(=)(#+)(\")",
+			"beginCaptures": {
+				"1": {
+					"name": "entity.other.attribute-name.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.separator.key-value.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl markup.heading.usage.kdl"
+				},
+				"4": {
+					"name": "punctuation.definition.string.begin.kdl markup.heading.usage.kdl"
+				}
+			},
+			"end": "\\4\\3",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl markup.heading.usage.kdl"
+				}
+			},
+			"contentName": "markup.heading.usage.kdl"
+		},
+		"usage_header_property_multiline": {
+			"begin": "(?:^\\s*|(?<![\\w-]))(header)(=)(\"\"\")",
+			"beginCaptures": {
+				"1": {
+					"name": "entity.other.attribute-name.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.separator.key-value.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl markup.heading.usage.kdl"
+				}
+			},
+			"end": "\"\"\"",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl markup.heading.usage.kdl"
+				}
+			},
+			"contentName": "markup.heading.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_kdl_escapes"
+				}
+			]
+		},
+		"usage_header_property_singleline": {
+			"begin": "(?:^\\s*|(?<![\\w-]))(header)(=)(\")",
+			"beginCaptures": {
+				"1": {
+					"name": "entity.other.attribute-name.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.separator.key-value.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl markup.heading.usage.kdl"
+				}
+			},
+			"end": "\"",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl markup.heading.usage.kdl"
+				}
+			},
+			"contentName": "markup.heading.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_kdl_escapes"
+				}
+			]
+		},
+		"usage_run_property_raw_multiline": {
+			"begin": "(?:^\\s*|(?<![\\w-]))(run)(=)(#+)(\"\"\")",
+			"beginCaptures": {
+				"1": {
+					"name": "entity.other.attribute-name.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.separator.key-value.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl"
+				},
+				"4": {
+					"name": "punctuation.definition.string.begin.kdl"
+				}
+			},
+			"end": "\\4\\3",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl"
+				}
+			},
+			"contentName": "meta.embedded.example.shell.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_shell_example_tokens_raw"
+				}
+			]
+		},
+		"usage_run_property_raw_singleline": {
+			"begin": "(?:^\\s*|(?<![\\w-]))(run)(=)(#+)(\")",
+			"beginCaptures": {
+				"1": {
+					"name": "entity.other.attribute-name.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.separator.key-value.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl"
+				},
+				"4": {
+					"name": "punctuation.definition.string.begin.kdl"
+				}
+			},
+			"end": "\\4\\3",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl"
+				}
+			},
+			"contentName": "meta.embedded.example.shell.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_shell_example_tokens_raw"
+				}
+			]
+		},
+		"usage_run_property_multiline": {
+			"begin": "(?:^\\s*|(?<![\\w-]))(run)(=)(\"\"\")",
+			"beginCaptures": {
+				"1": {
+					"name": "entity.other.attribute-name.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.separator.key-value.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl"
+				}
+			},
+			"end": "\"\"\"",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl"
+				}
+			},
+			"contentName": "meta.embedded.example.shell.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_shell_example_tokens"
+				}
+			]
+		},
+		"usage_run_property_singleline": {
+			"begin": "(?:^\\s*|(?<![\\w-]))(run)(=)(\")",
+			"beginCaptures": {
+				"1": {
+					"name": "entity.other.attribute-name.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.separator.key-value.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl"
+				}
+			},
+			"end": "\"",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl"
+				}
+			},
+			"contentName": "meta.embedded.example.shell.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_shell_example_tokens"
+				}
+			]
+		},
+		"usage_negate_property": {
+			"begin": "(?:^\\s*|(?<![\\w-]))(negate)(=)(\")",
+			"beginCaptures": {
+				"1": {
+					"name": "entity.other.attribute-name.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.separator.key-value.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl"
+				}
+			},
+			"end": "\"",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl"
+				}
+			},
+			"contentName": "string.quoted.double.signature.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_kdl_escapes"
+				},
+				{
+					"name": "entity.name.tag.flag.usage.kdl",
+					"match": "(?<=^|[\\s\"',])--[a-zA-Z0-9][a-zA-Z0-9-]*"
+				},
+				{
+					"name": "entity.name.tag.flag.usage.kdl",
+					"match": "(?<=^|[\\s\"',])-[a-zA-Z0-9](?=$|[\\s\"',=])"
+				}
+			]
+		},
+		"usage_env_property": {
+			"begin": "(?:^\\s*|(?<![\\w-]))(env)(=)(\")",
+			"beginCaptures": {
+				"1": {
+					"name": "entity.other.attribute-name.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.separator.key-value.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl variable.other.env.usage.kdl"
+				}
+			},
+			"end": "\"",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl variable.other.env.usage.kdl"
+				}
+			},
+			"contentName": "variable.other.env.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_kdl_escapes"
+				}
+			]
+		},
+		"usage_default_property": {
+			"begin": "(?:^\\s*|(?<![\\w-]))(default)(=)(\")",
+			"beginCaptures": {
+				"1": {
+					"name": "entity.other.attribute-name.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.separator.key-value.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl variable.other.constant.usage.kdl"
+				}
+			},
+			"end": "\"",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl variable.other.constant.usage.kdl"
+				}
+			},
+			"contentName": "variable.other.constant.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_kdl_escapes"
+				}
+			]
+		},
+		"usage_lang_property": {
+			"begin": "(?:^\\s*|(?<![\\w-]))(lang)(=)(\")",
+			"beginCaptures": {
+				"1": {
+					"name": "entity.other.attribute-name.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.separator.key-value.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl variable.other.enummember.usage.kdl"
+				}
+			},
+			"end": "\"",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl variable.other.enummember.usage.kdl"
+				}
+			},
+			"contentName": "variable.other.enummember.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_kdl_escapes"
+				}
+			]
+		},
+		"usage_signature_tokens": {
+			"patterns": [
+				{
+					"include": "#usage_kdl_escapes"
+				},
+				{
+					"name": "entity.name.tag.flag.usage.kdl",
+					"match": "(?<=^|[\\s\"',])--[a-zA-Z0-9][a-zA-Z0-9-]*"
+				},
+				{
+					"name": "entity.name.tag.flag.usage.kdl",
+					"match": "(?<=^|[\\s\"',])-[a-zA-Z0-9](?=$|[\\s\"',=])"
+				},
+				{
+					"name": "keyword.operator.usage.kdl",
+					"match": "\\.\\.\\."
+				},
+				{
+					"name": "variable.parameter.usage.kdl",
+					"match": "<[^>\"]+>"
+				},
+				{
+					"name": "variable.parameter.optional.usage.kdl",
+					"match": "\\[[^\\]\"]+\\]"
+				}
+			]
+		},
+		"usage_signature_node_multiline": {
+			"begin": "(?:^\\s*|(?<=[;{\\s']))(flag|arg)\\s+(\"\"\")",
+			"beginCaptures": {
+				"1": {
+					"name": "keyword.declaration.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.definition.string.begin.kdl"
+				}
+			},
+			"end": "\"\"\"",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl"
+				}
+			},
+			"contentName": "string.quoted.triple.signature.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_signature_tokens"
+				}
+			]
+		},
+		"usage_signature_node_singleline": {
+			"begin": "(?:^\\s*|(?<=[;{\\s']))(flag|arg)\\s+(\")",
+			"beginCaptures": {
+				"1": {
+					"name": "keyword.declaration.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.definition.string.begin.kdl"
+				}
+			},
+			"end": "\"",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl"
+				}
+			},
+			"contentName": "string.quoted.double.signature.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_signature_tokens"
+				}
+			]
+		},
+		"usage_choices_node": {
+			"begin": "(?:^\\s*|(?<=[;{\\s']))(choices)(?=\\s)",
+			"beginCaptures": {
+				"1": {
+					"name": "keyword.declaration.usage.kdl"
+				}
+			},
+			"end": "(?<!\\\\)$|(?=[;}])",
+			"patterns": [
+				{
+					"name": "variable.other.enummember.usage.kdl",
+					"begin": "\"",
+					"beginCaptures": {
+						"0": {
+							"name": "punctuation.definition.string.begin.kdl"
+						}
+					},
+					"end": "\"",
+					"endCaptures": {
+						"0": {
+							"name": "punctuation.definition.string.end.kdl"
+						}
+					},
+					"patterns": [
+						{
+							"include": "#usage_kdl_escapes"
+						}
+					]
+				},
+				{
+					"include": "#usage_kdl_escapes"
+				}
+			]
+		},
+		"usage_declaration_node": {
+			"match": "(?:^\\s*|(?<=[;{\\s']))(cmd|complete|conflicts|alias)(?=\\s|$|[;{])",
+			"captures": {
+				"1": {
+					"name": "keyword.declaration.usage.kdl"
+				}
+			}
+		},
+		"usage_metadata_node": {
+			"match": "(?:^\\s*|(?<=[;{\\s']))(name|bin|version)(?=\\s|$|[;{])",
+			"captures": {
+				"1": {
+					"name": "keyword.control.usage.kdl"
+				}
+			}
+		},
+		"usage_shell_example_tokens_raw": {
+			"patterns": [
+				{
+					"match": "(?:\\G|(?<=\\|\\|)|(?<=&&)|(?<=[|;]))\\s*([a-zA-Z0-9_./~:-]+)",
+					"captures": {
+						"1": {
+							"name": "entity.name.function.command.usage.kdl"
+						}
+					}
+				},
+				{
+					"name": "comment.line.number-sign.shell.usage.kdl",
+					"match": "(?<=^|\\s)#[^\"\\n]*"
+				},
+				{
+					"name": "string.quoted.single.shell.usage.kdl",
+					"match": "'[^'\"]*'"
+				},
+				{
+					"name": "variable.other.shell.usage.kdl",
+					"match": "\\$\\{[^}\"\\n]+\\}|\\$[A-Za-z_][A-Za-z0-9_]*"
+				},
+				{
+					"name": "keyword.operator.shell.usage.kdl",
+					"match": "\\|\\||&&|2>&1|>>|<<|[|><;]"
+				},
+				{
+					"name": "entity.name.tag.flag.usage.kdl",
+					"match": "(?<=^|[\\s\"',])--[a-zA-Z0-9][a-zA-Z0-9-]*"
+				},
+				{
+					"name": "entity.name.tag.flag.usage.kdl",
+					"match": "(?<=^|[\\s\"',])-[a-zA-Z0-9](?=$|[\\s\"',=])"
+				},
+				{
+					"name": "string.unquoted.path.shell.usage.kdl",
+					"match": "(?<=^|\\s)(?:\\./|\\.\\./|~/|/(?!/))[^\\s\"';|&<>]+"
+				},
+				{
+					"name": "constant.numeric.shell.usage.kdl",
+					"match": "(?<=^|[\\s=])\\d+(?:\\.\\d+)?(?=$|[\\s;,|&<>])"
+				}
+			]
+		},
+		"usage_shell_example_tokens": {
+			"patterns": [
+				{
+					"include": "#usage_kdl_escapes"
+				},
+				{
+					"include": "#usage_shell_example_tokens_raw"
+				}
+			]
+		},
+		"usage_example_node_raw_multiline": {
+			"begin": "(?:^\\s*|(?<=[;{\\s']))(example)\\s+(#+)(\"\"\")",
+			"beginCaptures": {
+				"1": {
+					"name": "keyword.control.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.definition.string.begin.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl"
+				}
+			},
+			"end": "\\3\\2",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl"
+				}
+			},
+			"contentName": "meta.embedded.example.shell.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_shell_example_tokens_raw"
+				}
+			]
+		},
+		"usage_example_node_raw_singleline": {
+			"begin": "(?:^\\s*|(?<=[;{\\s']))(example)\\s+(#+)(\")",
+			"beginCaptures": {
+				"1": {
+					"name": "keyword.control.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.definition.string.begin.kdl"
+				},
+				"3": {
+					"name": "punctuation.definition.string.begin.kdl"
+				}
+			},
+			"end": "\\3\\2",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl"
+				}
+			},
+			"contentName": "meta.embedded.example.shell.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_shell_example_tokens_raw"
+				}
+			]
+		},
+		"usage_example_node_multiline": {
+			"begin": "(?:^\\s*|(?<=[;{\\s']))(example)\\s+(\"\"\")",
+			"beginCaptures": {
+				"1": {
+					"name": "keyword.control.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.definition.string.begin.kdl"
+				}
+			},
+			"end": "\"\"\"",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl"
+				}
+			},
+			"contentName": "meta.embedded.example.shell.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_shell_example_tokens"
+				}
+			]
+		},
+		"usage_example_node_singleline": {
+			"begin": "(?:^\\s*|(?<=[;{\\s']))(example)\\s+(\")",
+			"beginCaptures": {
+				"1": {
+					"name": "keyword.control.usage.kdl"
+				},
+				"2": {
+					"name": "punctuation.definition.string.begin.kdl"
+				}
+			},
+			"end": "\"",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.definition.string.end.kdl"
+				}
+			},
+			"contentName": "meta.embedded.example.shell.usage.kdl",
+			"patterns": [
+				{
+					"include": "#usage_shell_example_tokens"
+				}
+			]
+		},
 		"float_fraction": {
 			"comment": "Floating point literal (fraction)",
 			"name": "constant.numeric.float.rust",
